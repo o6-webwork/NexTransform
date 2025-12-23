@@ -17,4 +17,4 @@ def setup_logger(name: str, level: str = "INFO") -> logging.Logger:
     return logger
 
 # Create application logger
-app_logger = setup_logger("digitalisation_toolkit")
+app_logger = setup_logger("nextransform")
