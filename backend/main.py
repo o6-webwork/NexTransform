@@ -20,7 +20,7 @@ document_service = DocumentService()
 llm_service = LLMService()
 
 # Initialize FastAPI app
-app = FastAPI(title="Digitalisation Toolkit API", version="1.0.0")
+app = FastAPI(title="NexTransform API", version="1.0.0")
 
 # Allow cross-origin requests from specific origins only
 app.add_middleware(
@@ -33,11 +33,11 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_event():
-    app_logger.info("Digitalisation Toolkit API starting up")
+    app_logger.info("NexTransform API starting up")
 
 @app.on_event("shutdown")
 async def shutdown_event():
-    app_logger.info("Digitalisation Toolkit API shutting down")
+    app_logger.info("NexTransform API shutting down")
 
 
 @app.post("/translate")

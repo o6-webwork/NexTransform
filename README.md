@@ -1,4 +1,4 @@
-# Digitalisation Toolkit
+# NexTransform
 
 ## Prerequisites
 
@@ -69,13 +69,13 @@ For environments without internet access, you can create Docker image tar files 
 ```bash
 # Build and tag images
 docker compose build
-docker tag digitalisation-toolkit-digitalisation_toolkit-frontend:latest digitalisation-toolkit-frontend:latest
-docker tag digitalisation-toolkit-digitalisation_toolkit-backend:latest digitalisation-toolkit-backend:latest
+docker tag nextransform-nextransform-frontend:latest nextransform-frontend:latest
+docker tag nextransform-nextransform-backend:latest nextransform-backend:latest
 
 # Create tar files
 mkdir -p tar-files
-docker save digitalisation-toolkit-frontend:latest -o tar-files/digitalisation-toolkit-frontend.tar
-docker save digitalisation-toolkit-backend:latest -o tar-files/digitalisation-toolkit-backend.tar
+docker save nextransform-frontend:latest -o tar-files/nextransform-frontend.tar
+docker save nextransform-backend:latest -o tar-files/nextransform-backend.tar
 docker save nginx:1.27.2-alpine -o tar-files/nginx-1.27.2-alpine.tar
 ```
 
@@ -84,8 +84,8 @@ docker save nginx:1.27.2-alpine -o tar-files/nginx-1.27.2-alpine.tar
 1. **Copy the tar-files directory** to your offline environment
 2. **Load the images**:
 ```bash
-docker load -i tar-files/digitalisation-toolkit-frontend.tar
-docker load -i tar-files/digitalisation-toolkit-backend.tar
+docker load -i tar-files/nextransform-frontend.tar
+docker load -i tar-files/nextransform-backend.tar
 docker load -i tar-files/nginx-1.27.2-alpine.tar
 ```
 3. **Run with offline compose file**:

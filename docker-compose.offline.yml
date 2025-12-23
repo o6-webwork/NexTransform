@@ -1,6 +1,6 @@
 services:
-  digitalisation_toolkit-nginx:
-    container_name: digitalisation_toolkit-nginx
+  nextransform-nginx:
+    container_name: nextransform-nginx
     image: nginx:1.27.2-alpine
     ports:
       - "8091:80"
@@ -14,10 +14,10 @@ services:
       - shared-network
     restart: unless-stopped
 
-  digitalisation_toolkit-frontend:
-    container_name: digitalisation_toolkit-frontend
+  nextransform-frontend:
+    container_name: nextransform-frontend
     restart: unless-stopped
-    image: digitalisation-toolkit-frontend:latest
+    image: nextransform-frontend:latest
     env_file:
       - ./frontend/.env
     volumes:
@@ -35,11 +35,11 @@ services:
     networks:
       - shared-network
     depends_on:
-      - digitalisation_toolkit-nginx
+      - nextransform-nginx
 
-  digitalisation_toolkit-backend:
-    container_name: digitalisation_toolkit-backend
-    image: digitalisation-toolkit-backend:latest
+  nextransform-backend:
+    container_name: nextransform-backend
+    image: nextransform-backend:latest
     env_file:
       - ./backend/.env
     volumes:
@@ -49,7 +49,7 @@ services:
       - shared-network
     restart: unless-stopped
     depends_on:
-      - digitalisation_toolkit-nginx
+      - nextransform-nginx
     runtime: nvidia
     environment:
       # Timezone configuration
